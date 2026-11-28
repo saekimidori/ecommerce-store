@@ -3,7 +3,8 @@ export function Controls({
     search, 
     onSearchChange,
     category,
-    onCategoryChange
+    onCategoryChange,
+    onClear
 }) {
     const categories = [...new Set(products.map(product => product.category))]
 
@@ -30,7 +31,7 @@ export function Controls({
                         ))}
                     </select>
                     
-                    <button type="button" id="clear-search">Clear</button>
+                    <button type="button" id="clear-search" onClick={onClear}>Clear</button>
 
                     <select id="sort-filter">
                         <option value="default">Sort by</option>

@@ -10,6 +10,7 @@ export default function App() {
 
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("all")
+  const [clear, setClear] = useState("")
 
   useEffect(() => {
     getProducts()
@@ -26,9 +27,12 @@ export default function App() {
       const matchesSearch = product.title.toLowerCase().includes(search.toLowerCase())
       const matchesCategory = category === "all" || product.category === category
       return matchesSearch && matchesCategory
-    }
-    
-    )
+    })
+
+  function clearFilters() {
+    setSearch("")
+    setCategory("all")
+  }
 
   return (
     <>
@@ -42,6 +46,7 @@ export default function App() {
         onSearchChange={setSearch}
         category={category}
         onCategoryChange={setCategory}
+        onClear={clearFilters}
       />
     
       <main>
