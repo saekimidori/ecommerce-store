@@ -25,7 +25,9 @@ export default function App() {
     products.filter(product => {
       const matchesSearch = product.title.toLowerCase().includes(search.toLowerCase())
       const matchesCategory = category === "all" || product.category === category
-      return matchesSearch && matchesCategory
+      
+        return matchesSearch && matchesCategory
+      
     })
 
   function clearFilters() {
@@ -50,7 +52,10 @@ export default function App() {
     
       <main>
         <div id="product-container">
-          <ProductCard products={filteredProducts}/>
+          {filteredProducts.length === 0 ? 
+            <p>No products match your search.</p> : 
+            <ProductCard products={filteredProducts}/>
+          }
         </div>
 
         <div id="full-product-details">
