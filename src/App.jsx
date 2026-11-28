@@ -10,7 +10,6 @@ export default function App() {
 
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("all")
-  const [clear, setClear] = useState("")
 
   useEffect(() => {
     getProducts()
