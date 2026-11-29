@@ -1,5 +1,3 @@
-import { useState, useEffect } from 'react'
-
 export function ProductCard({products}) {
   return (
     products.map(product => (
@@ -9,9 +7,9 @@ export function ProductCard({products}) {
         <p><strong>Rating:</strong> {product.rating}</p>
         <p className="price">${product.price}</p>
         <div className="card-actions">
-          <button 
+          {/* <button 
             className="view-details"
-            onClick={() => showProductModal(product)}>View Details</button>
+            onClick={() => showProductModal(product)}>View Details</button> */}
           <button className="add-to-cart">Add to Cart</button>
         </div>
       </article>
