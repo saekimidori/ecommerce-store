@@ -4,7 +4,9 @@ export function Controls({
     onSearchChange,
     category,
     onCategoryChange,
-    onClear
+    onClear,
+    sort,
+    onSortChange
 }) {
     const categories = [...new Set(products.map(product => product.category))]
 
@@ -33,8 +35,13 @@ export function Controls({
                     
                     <button type="button" id="clear-search" onClick={onClear}>Clear</button>
 
-                    <select id="sort-filter">
+                    <select 
+                        id="sort-filter"
+                        value={sort}
+                        onChange={(event) => onSortChange(event.target.value)}
+                    >
                         <option value="default">Sort by</option>
+                        <option value="name">Name</option>
                         <option value="price-low-high">Price: Low to High</option>
                         <option value="price-high-low">Price: High to Low</option>
                         <option value="rating-high-low">Rating: High to Low</option>

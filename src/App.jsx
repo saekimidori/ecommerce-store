@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
+import { getVisibleProducts } from './utils'
 import { Controls } from './components/Controls'
 import { ProductCard } from './components/ProductCard'
 
@@ -10,6 +11,7 @@ export default function App() {
 
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("all")
+  const [sort, setSort] = useState("default")
 
   useEffect(() => {
     getProducts()
@@ -21,14 +23,7 @@ export default function App() {
   if (loading) return <p>Loading...</p>
   if (error) return <p>Something went wrong: {error}</p>
 
-  const filteredProducts = 
-    products.filter(product => {
-      const matchesSearch = product.title.toLowerCase().includes(search.toLowerCase())
-      const matchesCategory = category === "all" || product.category === category
-      
-        return matchesSearch && matchesCategory
-      
-    })
+  const visibleProducts = getVisibleProducts(products, {search, category, sort})
 
   function clearFilters() {
     setSearch("")
@@ -48,13 +43,15 @@ export default function App() {
         category={category}
         onCategoryChange={setCategory}
         onClear={clearFilters}
+        sort={sort}
+        onSortChange={setSort}
       />
     
       <main>
         <div id="product-container">
-          {filteredProducts.length === 0 ? 
+          {visibleProducts.length === 0 ? 
             <p>No products match your search.</p> : 
-            <ProductCard products={filteredProducts}/>
+            <ProductCard products={visibleProducts}/>
           }
         </div>
 
