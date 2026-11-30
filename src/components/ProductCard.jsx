@@ -1,4 +1,4 @@
-export function ProductCard({products}) {
+export function ProductCard({products, onViewDetails}) {
   return (
     products.map(product => (
       <article key={product.id}>
@@ -7,9 +7,9 @@ export function ProductCard({products}) {
         <p><strong>Rating:</strong> {product.rating}</p>
         <p className="price">${product.price}</p>
         <div className="card-actions">
-          {/* <button 
+          <button 
             className="view-details"
-            onClick={() => showProductModal(product)}>View Details</button> */}
+            onClick={() => onViewDetails(product)}>View Details</button>
           <button className="add-to-cart">Add to Cart</button>
         </div>
       </article>

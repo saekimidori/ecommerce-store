@@ -3,6 +3,7 @@ import { getProducts } from './api'
 import { getVisibleProducts } from './utils'
 import { Controls } from './components/Controls'
 import { ProductCard } from './components/ProductCard'
+import { ProductModal } from './components/ProductModal'
 
 export default function App() {
   const [products, setProducts] = useState([])
@@ -12,6 +13,8 @@ export default function App() {
   const [search, setSearch] = useState("")
   const [category, setCategory] = useState("all")
   const [sort, setSort] = useState("default")
+
+  const [selectedProduct, setSelectedProduct] = useState(null)
 
   useEffect(() => {
     getProducts()
@@ -51,17 +54,19 @@ export default function App() {
         <div id="product-container">
           {visibleProducts.length === 0 ? 
             <p>No products match your search.</p> : 
-            <ProductCard products={visibleProducts}/>
+            <ProductCard products={visibleProducts} onViewDetails={setSelectedProduct} />
           }
         </div>
 
         <div id="full-product-details">
         </div>
 
-        <dialog id="product-modal">
-            <button id="close-modal" type="button">x</button>
-            <div id="product-details"></div>
-        </dialog>
+        {selectedProduct && (
+          <ProductModal
+            product={selectedProduct}
+            onClose={() => setSelectedProduct(null)}
+          />
+        )}
       </main>
     </>
   )
