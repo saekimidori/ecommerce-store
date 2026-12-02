@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react'
+import { getProduct } from '../api'
+import { useParams, Link } from 'react-router-dom'
+
+export function ProductPage() {
+    const { id } = useParams()
+    const [product, setProduct] = useState(null)
+    const [loading, setLoading] = useState(true)
+    const [error, setError] = useState(null)
+
+    useEffect(() => {
+        getProduct(id)
+            .then(setProduct)
+            .catch(err => setError(err.message))
+            .finally(() => setLoading(false))
+    }, [id])
+
+    if (loading) return <p>Loading...</p>
+    if (error) return <p>Something went wrong: {error}</p>
+    if (!product) return <p>Product not found.</p>
+
+    console.log(product)
+
+    return (
+        <>
+            <h2>{product.title}</h2>
+            <div id="back-to-products">
+                <Link to="/" className="back-to-products-btn">Back to Products</Link>
+            </div>
+            <div id="full-product-info">
+                <div id="product-image">
+                    <ul>
+                        {product.images.map(image => 
+                            (<li key={image}>
+                                <img src={image} alt={product.title} />
+                            </li>))}
+                    </ul>
+                </div>
+                <div id="product-info">
+                    <p className="price">${product.price}</p>
+                    <p><strong>Category:</strong> {product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                    <p><strong>Rating:</strong> {product.rating}</p>
+                    <p>{product.availabilityStatus}</p>
+                    <p>{product.shippingInformation}</p>
+                    <p>{product.description}</p>
+
+                    <h3>Specifications</h3>
+                    <p><strong>Brand:</strong> {product.brand}</p>
+                    <p><strong>SKU:</strong> {product.sku}</p>
+                    <p><strong>Stock:</strong> {product.stock}</p>
+                    <p><strong>Warranty:</strong> {product.warrantyInformation}</p>
+                </div>
+            </div>
+            <h4>Customer Reviews</h4>
+            <div id="customer-reviews">
+                {product.reviews && product.reviews.length > 0 ?
+                    product.reviews.map((review, index) => (
+                        <div className="review" key={index}>
+                            <span className="review-date">{new Date(review.date).toLocaleDateString()}</span>
+                            <p>
+                                <strong>{review.reviewerName}</strong> - 
+                                <span>{'★'.repeat(review.rating)}{('☆'.repeat(5 - review.rating))}</span>
+                            </p>
+                        <p>"{review.comment}"</p>
+                        </div>
+                    )) :
+                    <p>No reviews available.</p>
+                }
+            </div>
+        </>
+    )
+}

@@ -1,9 +1,12 @@
+import { Routes, Route } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
 import { getVisibleProducts } from './utils'
 import { Controls } from './components/Controls'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
+import { ProductPage } from './components/ProductPage'
+// import { showProductPage } from './components/ProductPage'
 
 export default function App() {
   const [products, setProducts] = useState([])
@@ -39,35 +42,51 @@ export default function App() {
         <h1>Welcome to Our E-commerce Store</h1>
       </header>
 
-      <Controls 
-        products={products}
-        search={search}
-        onSearchChange={setSearch}
-        category={category}
-        onCategoryChange={setCategory}
-        onClear={clearFilters}
-        sort={sort}
-        onSortChange={setSort}
-      />
-    
-      <main>
-        <div id="product-container">
-          {visibleProducts.length === 0 ? 
-            <p>No products match your search.</p> : 
-            <ProductCard products={visibleProducts} onViewDetails={setSelectedProduct} />
+      <Routes>
+        <Route 
+          path="/" 
+          element={
+            <>
+              <Controls 
+                products={products}
+                search={search}
+                onSearchChange={setSearch}
+                category={category}
+                onCategoryChange={setCategory}
+                onClear={clearFilters}
+                sort={sort}
+                onSortChange={setSort}
+              />
+            
+            
+              <div id="product-container">
+                {visibleProducts.length === 0 ? 
+                  <p>No products match your search.</p> : 
+                  <ProductCard products={visibleProducts} onViewDetails={setSelectedProduct} />
+                }
+              </div>
+
+              {selectedProduct && (
+                <ProductModal
+                  product={selectedProduct}
+                  onClose={() => setSelectedProduct(null)}
+                />
+              )}
+            </>
+         }
+        />
+
+        <Route
+          path="/product/:id"
+          element={
+            <>
+              <div id="full-product-details">
+                  <ProductPage />
+              </div>
+            </>
           }
-        </div>
-
-        <div id="full-product-details">
-        </div>
-
-        {selectedProduct && (
-          <ProductModal
-            product={selectedProduct}
-            onClose={() => setSelectedProduct(null)}
-          />
-        )}
-      </main>
+        />
+    </Routes>
     </>
   )
 }

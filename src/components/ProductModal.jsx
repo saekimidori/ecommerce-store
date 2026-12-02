@@ -1,12 +1,19 @@
+import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 
 export function ProductModal({product, onClose}) {
     const dialogRef = useRef(null)
+    const navigate = useNavigate()
 
     useEffect(() => {
         const dialog = dialogRef.current
         if (dialog && !dialog.open) dialog.showModal()
     }, [])
+
+    function showProductPage() {
+        dialogRef.current.close()
+        navigate(`/product/${product.id}`)
+    }
 
     return (
         <dialog 
@@ -27,7 +34,9 @@ export function ProductModal({product, onClose}) {
                 <p>{product.shippingInformation}</p>
                 <p>{product.description}</p>
                 <div className="card-actions">
-                    <button id="view-full-details">View Full Details</button>
+                    <button id="view-product-page" onClick={showProductPage}>
+                        View Product Page
+                    </button>
                     <button id="add-to-cart">Add to Cart</button>
                 </div>
             </div>
