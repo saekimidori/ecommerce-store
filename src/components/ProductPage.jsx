@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getProduct } from '../api'
 import { useParams, Link } from 'react-router-dom'
 
-export function ProductPage() {
+export function ProductPage({onAddToCart}) {
     const { id } = useParams()
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -49,6 +49,8 @@ export function ProductPage() {
                     <p><strong>SKU:</strong> {product.sku}</p>
                     <p><strong>Stock:</strong> {product.stock}</p>
                     <p><strong>Warranty:</strong> {product.warrantyInformation}</p>
+
+                    <button className="add-to-cart" onClick={() => onAddToCart(product)}>Add to Cart</button>
                 </div>
             </div>
             <h4>Customer Reviews</h4>

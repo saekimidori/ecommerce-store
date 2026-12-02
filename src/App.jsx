@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
 import { getVisibleProducts } from './utils'
@@ -6,7 +7,7 @@ import { Controls } from './components/Controls'
 import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { ProductPage } from './components/ProductPage'
-// import { showProductPage } from './components/ProductPage'
+import { CartPage } from './components/CartPage'
 
 export default function App() {
   const [products, setProducts] = useState([])
@@ -26,6 +27,18 @@ export default function App() {
       .finally(() => setLoading(false))
   }, [])
 
+  const [cart, setCart] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('cart')) || []
+    } catch {
+      return []
+    }
+  })
+
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart))
+  }, [cart])
+
   if (loading) return <p>Loading...</p>
   if (error) return <p>Something went wrong: {error}</p>
 
@@ -36,10 +49,41 @@ export default function App() {
     setCategory("all")
   }
 
+  function addToCart(product) {
+    setCart(prevCart => {
+      const existing = prevCart.find(item => item.id === product.id)
+      if (existing) {
+        return prevCart.map(item =>
+          item.id === product.id ? {...item, quantity: item.quantity + 1} : item)
+      }
+      return [...prevCart, {
+        id: product.id,
+        title: product.title,
+        price: product.price,
+        thumbnail: product.thumbnail,
+        quantity: 1
+      }]
+    })
+  }
+
+  function removeFromCart(id) {
+    setCart(prevCart => prevCart.filter(item => item.id !== id)) 
+  }
+
+  function updateQuantity(id, quantity) {
+    if (quantity < 1) return removeFromCart(id)
+    setCart(prevCart => 
+      prevCart.map(item => item === id ? {...item, quantity} : item)
+    )
+  }
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
+
   return (
     <>
       <header>
         <h1>Welcome to Our E-commerce Store</h1>
+        <Link to="/cart">Cart ({cartCount})</Link>
       </header>
 
       <Routes>
@@ -62,7 +106,11 @@ export default function App() {
               <div id="product-container">
                 {visibleProducts.length === 0 ? 
                   <p>No products match your search.</p> : 
-                  <ProductCard products={visibleProducts} onViewDetails={setSelectedProduct} />
+                  <ProductCard 
+                    products={visibleProducts} 
+                    onViewDetails={setSelectedProduct} 
+                    onAddToCart={addToCart}
+                  />
                 }
               </div>
 
@@ -70,6 +118,7 @@ export default function App() {
                 <ProductModal
                   product={selectedProduct}
                   onClose={() => setSelectedProduct(null)}
+                  onAddToCart={addToCart}
                 />
               )}
             </>
@@ -81,8 +130,22 @@ export default function App() {
           element={
             <>
               <div id="full-product-details">
-                  <ProductPage />
+                  <ProductPage 
+                    onAddToCart={addToCart}/>
               </div>
+            </>
+          }
+        />
+
+        <Route
+          path="/cart"
+          element={
+            <>
+              <CartPage 
+                cart={cart}
+                onRemoveFromCart={removeFromCart}
+                onUpdateQuantity={updateQuantity}
+              />
             </>
           }
         />

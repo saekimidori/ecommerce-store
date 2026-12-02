@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { useEffect, useRef } from 'react'
 
-export function ProductModal({product, onClose}) {
+export function ProductModal({product, onClose, onAddToCart}) {
     const dialogRef = useRef(null)
     const navigate = useNavigate()
 
@@ -37,7 +37,9 @@ export function ProductModal({product, onClose}) {
                     <button id="view-product-page" onClick={showProductPage}>
                         View Product Page
                     </button>
-                    <button id="add-to-cart">Add to Cart</button>
+                    <button id="add-to-cart" onClick={() => onAddToCart(product)}>
+                        Add to Cart
+                    </button>
                 </div>
             </div>
         </dialog>
