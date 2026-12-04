@@ -15,18 +15,39 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
     return (
         <>
             <h2>Shopping Cart</h2>
-            {cart.map(item => (
-                <div key={item.id} className="cart-item">
-                    <img src={item.thumbnail} alt={item.title} />
-                    <span>{item.title}</span>
-                    <span>${item.price}</span>
-                    <button onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}>-</button>
-                    <span>{item.quantity}</span>
-                    <button onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}>+</button>
-                    <button onClick={() => onRemoveFromCart(item.id)}>Remove</button>
-                </div>
-            ))}
-            <p><strong>Total: ${total.toFixed(2)}</strong></p>
+            <table id="cart-items">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th colspan="3">Quantity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {cart.map(item => (
+                        <tr key={item.id} className="cart-item">
+                            <td><img src={item.thumbnail} alt={item.title} /></td>
+                            <td>{item.title}</td>
+                            <td>${item.price}</td>
+                            <td>
+                                <div className="quantity-controls">
+                                    <button onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}>-</button> 
+                                    {item.quantity} 
+                                    <button onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}>+</button>
+                                </div>
+                                <button onClick={() => onRemoveFromCart(item.id)} className="remove-btn">Remove</button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="2" className="total"><strong>Total:</strong></td>
+                        <td colspan="2">${total.toFixed(2)}</td>
+                    </tr>
+                </tfoot>
+            </table>
             <Link to="/">Continue Shopping</Link>
         </>
     )
