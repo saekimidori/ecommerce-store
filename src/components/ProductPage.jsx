@@ -24,8 +24,8 @@ export function ProductPage({onAddToCart}) {
     return (
         <>
             <h2>{product.title}</h2>
-            <div id="back-to-products">
-                <Link to="/" className="back-to-products-btn">Back to Products</Link>
+            <div className="align-right">
+                <Link to="/" className="link-btn">Back to Products</Link>
             </div>
             <div id="full-product-info">
                 <div id="product-image">
