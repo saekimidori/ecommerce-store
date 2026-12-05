@@ -48,7 +48,9 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
                     </tr>
                 </tfoot>
             </table>
-            <Link to="/">Continue Shopping</Link>
+            <div className="align-center">
+                <Link to="/" className="link-btn">Continue Shopping</Link>
+            </div>
         </>
     )
 }
