@@ -83,7 +83,9 @@ export default function App() {
     <>
       <header>
         <h1>Welcome to Our E-commerce Store</h1>
-        <Link to="/cart">Cart ({cartCount})</Link>
+          <Link to="/cart" className="cart-link">
+            <i className="fa-solid fa-cart-shopping"></i> ({cartCount})
+          </Link>
       </header>
 
       <Routes>
