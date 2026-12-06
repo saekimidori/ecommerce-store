@@ -73,7 +73,7 @@ export default function App() {
   function updateQuantity(id, quantity) {
     if (quantity < 1) return removeFromCart(id)
     setCart(prevCart => 
-      prevCart.map(item => item === id ? {...item, quantity} : item)
+      prevCart.map(item => item.id === id ? {...item, quantity} : item)
     )
   }
 
