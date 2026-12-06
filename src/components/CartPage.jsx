@@ -21,7 +21,7 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
                         <th>Product</th>
                         <th>Name</th>
                         <th>Price</th>
-                        <th colspan="3">Quantity</th>
+                        <th>Quantity</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -43,8 +43,8 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colspan="2" className="total"><strong>Total:</strong></td>
-                        <td colspan="2">${total.toFixed(2)}</td>
+                        <td colSpan="2" className="total"><strong>Total:</strong></td>
+                        <td>${total.toFixed(2)}</td>
                     </tr>
                 </tfoot>
             </table>
