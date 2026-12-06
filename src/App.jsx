@@ -111,6 +111,7 @@ export default function App() {
                   <ProductCard 
                     products={visibleProducts} 
                     onViewDetails={setSelectedProduct} 
+                    cart={cart}
                     onAddToCart={addToCart}
                   />
                 }
@@ -133,7 +134,9 @@ export default function App() {
             <>
               <div id="full-product-details">
                   <ProductPage 
-                    onAddToCart={addToCart}/>
+                    cart={cart}
+                    onAddToCart={addToCart}
+                  />
               </div>
             </>
           }
