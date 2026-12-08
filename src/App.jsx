@@ -8,6 +8,7 @@ import { ProductCard } from './components/ProductCard'
 import { ProductModal } from './components/ProductModal'
 import { ProductPage } from './components/ProductPage'
 import { CartPage } from './components/CartPage'
+import { CheckoutPage } from './components/CheckoutPage'
 
 export default function App() {
   const [products, setProducts] = useState([])
@@ -100,6 +101,10 @@ export default function App() {
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
+  function clearCart() {
+    setCart([])
+  }
+
   return (
     <>
       <header>
@@ -171,6 +176,18 @@ export default function App() {
                 cart={cart}
                 onRemoveFromCart={removeFromCart}
                 onUpdateQuantity={updateQuantity}
+              />
+            </>
+          }
+        />
+
+        <Route
+          path="/checkout"
+          element={
+            <>
+              <CheckoutPage 
+                cart={cart}
+                onClearCart={clearCart}
               />
             </>
           }

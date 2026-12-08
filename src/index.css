@@ -228,6 +228,7 @@ table {
     width: 100%;
     text-align: center;
     border-collapse: collapse;
+    margin-bottom: 30px;
 }
 
 thead th {
@@ -290,4 +291,27 @@ tfoot {
 
 .total {
     text-align: right;
+}
+
+/* Cart Summary */
+
+#checkout {
+    display: flex;
+    flex: row;
+    justify-content: space-evenly;
+}
+
+#checkout-form {
+    display: flex;
+    flex-direction: column;
+}
+
+#cart-summary {
+    border: 1px solid #006f91;
+    border-radius: 15px;
+    padding: 20px;
+}
+
+#cart-summary img {
+    max-height: 100px;
 }
