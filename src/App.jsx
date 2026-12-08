@@ -14,9 +14,30 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const [search, setSearch] = useState("")
-  const [category, setCategory] = useState("all")
-  const [sort, setSort] = useState("default")
+  function usePersistentState(key, initialValue) {
+    const [value, setValue] = useState(() => {
+      try {
+        const saved = localStorage.getItem(key)
+        return saved !== null ? JSON.parse(saved) : initialValue
+      } catch {
+        return initialValue
+      }
+  })
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(key, JSON.stringify(value))
+    } catch {
+      // Ignore write errors
+    }
+  }, [key, value])
+
+  return [value, setValue]
+  }
+
+  const [search, setSearch] = usePersistentState("search", "")
+  const [category, setCategory] = usePersistentState("category", "all")
+  const [sort, setSort] = usePersistentState("sort", "default")
 
   const [selectedProduct, setSelectedProduct] = useState(null)
 
