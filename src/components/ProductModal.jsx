@@ -1,9 +1,15 @@
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 
-export function ProductModal({product, onClose, onAddToCart}) {
+export function ProductModal({
+    product, cart,
+    onClose, 
+    onAddToCart}) {
     const dialogRef = useRef(null)
     const navigate = useNavigate()
+
+    const [justAddedId, setJustAddedId] = useState(null)
+    const timerRef = useRef(null)
 
     useEffect(() => {
         const dialog = dialogRef.current
@@ -13,6 +19,15 @@ export function ProductModal({product, onClose, onAddToCart}) {
     function showProductPage() {
         dialogRef.current.close()
         navigate(`/product/${product.id}`)
+    }
+
+    function handleAdd(product) {
+        onAddToCart(product)
+        setJustAddedId(product.id)
+        clearTimeout(timerRef.current)
+        timerRef.current = setTimeout(() => {
+        setJustAddedId(null)
+        }, 1500)
     }
 
     return (
@@ -37,8 +52,11 @@ export function ProductModal({product, onClose, onAddToCart}) {
                     <button id="view-product-page" onClick={showProductPage}>
                         View Product Page
                     </button>
-                    <button id="add-to-cart" onClick={() => onAddToCart(product)}>
-                        Add to Cart
+                    <button id="add-to-cart" onClick={() => handleAdd(product)}>
+                        {justAddedId === product.id ? 'Added to Cart!' 
+                            : cart.some(item => item.id === product.id) 
+                            ? 'In Cart' 
+                            : 'Add to Cart'}
                     </button>
                 </div>
             </div>

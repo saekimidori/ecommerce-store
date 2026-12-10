@@ -146,6 +146,7 @@ export default function App() {
               {selectedProduct && (
                 <ProductModal
                   product={selectedProduct}
+                  cart={cart}
                   onClose={() => setSelectedProduct(null)}
                   onAddToCart={addToCart}
                 />
