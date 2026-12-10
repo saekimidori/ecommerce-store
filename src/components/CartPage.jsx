@@ -7,7 +7,7 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
         return (
             <>
                 <p>Your cart is empty.</p>
-                <Link to="/">Continue Shopping</Link>
+                <Link to="/" className="link-btn">Continue Shopping</Link>
             </>
         )
     }

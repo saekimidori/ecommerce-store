@@ -48,8 +48,8 @@ export function CheckoutPage({ cart, onClearCart }) {
         return (
             <>
                 <h2>Thank you for your order!</h2>
-                <p>Total: ${order.total.toFixed(2)}. A confirmation would be sent to {order.email}.</p>
-                <Link to="/" className="btn">Continue shopping</Link>
+                <p>Total: ${order.total.toFixed(2)}. A confirmation will be sent to {order.email}.</p>
+                <Link to="/" className="link-btn">Continue shopping</Link>
             </>
         )
     }
@@ -83,7 +83,6 @@ export function CheckoutPage({ cart, onClearCart }) {
                             {errors[field.name] && <p className="error">{errors[field.name]}</p>}
                         </div>
                         ))}
-
                         <button type="submit">Place Order</button>
                     </form>
                 </div>
