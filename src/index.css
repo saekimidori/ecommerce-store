@@ -173,9 +173,10 @@ article button,
 #full-product-info {
     display: flex;
     flex-direction: row;
-    align-items: left;
+    align-items: center;
+    justify-content: space-evenly;
     margin-top: 20px;
-    padding: 20px;
+    gap: 1rem;
 }
 
 img {
@@ -184,12 +185,16 @@ img {
     object-fit: contain;
 }
 
-#full-product-details img {
+#full-product-info img {
     width: 50%;
     background-color: white;
     border-radius: 10px;
     padding: 20px;
     margin: 10px 0;
+}
+
+#product-info {
+    width: 50%;
 }
 
 .review {
