@@ -67,18 +67,18 @@ export function CheckoutPage({ cart, onClearCart }) {
         <>
             <h2>Checkout</h2>
             <div id="checkout">
-                <div>
-                    <form id="checkout-form" onSubmit={handleSubmit} noValidate>
+                <div id="checkout-form-wrapper">
+                    <form onSubmit={handleSubmit} noValidate>
                         {fields.map(field => (
-                        <div key={field.name} className="form-field">
+                        <div id="checkout-form" key={field.name} className="form-field">
                             <label htmlFor={field.name}>{field.label}</label>
                             <input
-                            id={field.name}
-                            name={field.name}
-                            type={field.type}
-                            autoComplete={field.autoComplete}
-                            value={form[field.name]}
-                            onChange={handleChange}
+                                id={field.name}
+                                name={field.name}
+                                type={field.type}
+                                autoComplete={field.autoComplete}
+                                value={form[field.name]}
+                                onChange={handleChange}
                             />
                             {errors[field.name] && <p className="error">{errors[field.name]}</p>}
                         </div>
@@ -90,15 +90,17 @@ export function CheckoutPage({ cart, onClearCart }) {
                 <div id="cart-summary">
                     <h4>Order Summary</h4>
                     {cart.map(item => (
-                        <div key={item.id}>
+                        <div id="item-summary" key={item.id}>
                             <img src={item.thumbnail} alt={item.title} />
-                            <p>{item.title} x {item.quantity}</p>
-                            <p>${(item.price * item.quantity).toFixed(2)}</p>
-                            <p>Tax: </p>
-                            <p>Shipping: </p>
-                            <p><strong>Total:</strong> ${total.toFixed(2)}</p>
+                            <div id="summary-info">
+                                <p>{item.title} x {item.quantity}</p>
+                                <p>${(item.price * item.quantity).toFixed(2)}</p>
+                            </div>
                         </div>
                     ))}
+                    <p>Tax: </p>
+                    <p>Shipping: </p>
+                    <p><strong>Total:</strong> ${total.toFixed(2)}</p>
                     <Link to="/" className="link-btn">Continue Shopping</Link>
                 </div>
             </div>
