@@ -34,6 +34,10 @@ h4 {
     font-size: 1.5em;
 }
 
+#cart-summary h4 {
+    margin-top: 0;
+}
+
 /* Prices */
 
 .price {
@@ -124,6 +128,10 @@ select {
 
     .cart-link:hover {
         color: #0095c3;
+    }
+
+    #checkout-form-wrapper button {
+        margin-top: 25px;
     }
 
 article button,
@@ -313,7 +321,13 @@ tfoot {
 }
 
 #checkout-form label {
-    margin-top: 15px;
+    margin: 15px 0 3px 0;
+}
+
+#checkout-form input {
+    border: 1px solid #006f91;
+    border-radius: 10px;
+    padding: 5px;
 }
 
 #cart-summary {
@@ -344,5 +358,6 @@ tfoot {
 
 .error {
     color: #c10a0a;
+    font-size: .8rem;
     margin: 0 0;
 }
