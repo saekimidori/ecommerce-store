@@ -22,7 +22,7 @@ export function ProductCard({
         <article key={product.id}>
           <img src={product.images[0]} alt={product.title} />
           <h2>{product.title}</h2>
-          <p><strong>Rating:</strong> {product.rating}</p>
+          <p className="rating"><strong>Rating:</strong> {product.rating}</p>
           <p className="price">${product.price}</p>
           <div className="card-actions">
             <button 
