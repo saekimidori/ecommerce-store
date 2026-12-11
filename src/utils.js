@@ -18,3 +18,22 @@ export function getVisibleProducts(products, {search, category, sort}) {
     if (compare) result.sort(compare)
     return result
 }
+
+export const TAX_RATE = 0.08 // placeholder: 8%
+
+export function calculateSubtotal(cart) {
+  return cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+}
+
+export function calculateTax(subtotal, rate = TAX_RATE) {
+  return Math.round(subtotal * rate * 100) / 100
+}
+
+export const FLAT_SHIPPING = 5.99
+export const FREE_SHIPPING_THRESHOLD = 50
+
+export function calculateShipping(subtotal) {
+  if (subtotal === 0) return 0
+  if (subtotal >= FREE_SHIPPING_THRESHOLD) return 0
+  return FLAT_SHIPPING
+}

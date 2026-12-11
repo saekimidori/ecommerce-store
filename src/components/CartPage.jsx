@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
+import { calculateSubtotal } from '../utils'
 
 export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+    const subtotal = calculateSubtotal(cart)
 
     if (cart.length === 0) {
         return (
@@ -43,8 +44,8 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
                 </tbody>
                 <tfoot>
                     <tr>
-                        <td colSpan="2" className="total"><strong>Total:</strong></td>
-                        <td>${total.toFixed(2)}</td>
+                        <td colSpan="2" className="total"><strong>Subtotal:</strong></td>
+                        <td>${subtotal.toFixed(2)}</td>
                     </tr>
                 </tfoot>
             </table>

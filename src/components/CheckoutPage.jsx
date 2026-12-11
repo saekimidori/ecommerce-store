@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { calculateSubtotal, calculateTax, calculateShipping } from '../utils'
 
 const fields = [
     { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name' },
@@ -16,7 +17,10 @@ export function CheckoutPage({ cart, onClearCart }) {
     const [errors, setErrors] = useState({})
     const [order, setOrder] = useState(null)
 
-    const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+    const subtotal = calculateSubtotal(cart)
+    const tax = calculateTax(subtotal)
+    const shipping = calculateShipping(subtotal)
+    const total = subtotal + tax
 
     function handleChange(e) {
         const { name, value } = e.target
@@ -39,7 +43,7 @@ export function CheckoutPage({ cart, onClearCart }) {
         setErrors(newErrors)
         if (Object.keys(newErrors).length > 0) return
 
-        // This is where you'd send the order to a backend
+        // This is where orders will be sent to a backend
         setOrder({ email: form.email, total })
         onClearCart()
     }
@@ -97,8 +101,9 @@ export function CheckoutPage({ cart, onClearCart }) {
                             </div>
                         </div>
                     ))}
-                    <p>Tax: </p>
-                    <p>Shipping: </p>
+                    <p>Subtotal: ${subtotal.toFixed(2)}</p>
+                    <p>Tax: ${tax.toFixed(2)}</p>
+                    <p>Shipping: {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</p>
                     <p><strong>Total:</strong> ${total.toFixed(2)}</p>
                     <Link to="/" className="link-btn">Continue Shopping</Link>
                 </div>
