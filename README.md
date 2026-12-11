@@ -1,6 +1,7 @@
 # E-commerce Store
 
 An app that allows you to search for products and add items to the cart.
+Tax rates are for visual purposes only and do not take into account tax exempt items such as groceries.
 
 ## Live Demo
 
@@ -23,6 +24,13 @@ Coming soon.
 - Shopping cart page show product thumbnail, name, price, quantity and total price
 - Adjust quantity of items by 1 using `-` / `+` or remove them from cart page
 - Cart is stored in local storage, so it survives refresh
+- See the subtotal of items on the cart page
+- At checkout:
+    - Fill out Full name, Email, Street Address, City and Zip code on the checkout form
+    - See order summary with item thumbnail, quantity and total for each
+    - See subtotal, tax, shipping, and order total
+    - Shipping shows Free with orders over $50, otherwise a flat rate
+
 
 ## Tech Stack
 - **Frontend:** React, built with Vite
@@ -30,5 +38,4 @@ Coming soon.
 
 ## Future Improvements
 - Clean up Add to Cart button to remove duplications
-- Add Checkout form
 - Responsive mobile design
