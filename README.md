@@ -6,7 +6,7 @@ Tax rates are for visual purposes only, hold a static rate of 8% and does not ta
 
 ## Live Demo
 
-Coming soon.
+[See live demo](https://ecommerce-store-oaox.onrender.com)
 
 ## Features
 
@@ -32,6 +32,7 @@ Coming soon.
     - See order summary with item thumbnail, quantity and total for each
     - See subtotal, tax, shipping, and order total
     - Shipping shows Free with orders over $50, otherwise a flat rate
+- Placing order shows the total order amount and that an e-mail confirmation will be sent. No order submission or e-mail will actually be sent
 
 
 ## Tech Stack
