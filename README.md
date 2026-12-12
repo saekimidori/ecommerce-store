@@ -2,7 +2,7 @@
 
 An app that allows you to search for products and add items to the cart.
 
-Tax rates are for visual purposes only and do not take into account tax exempt items such as groceries.
+Tax rates are for visual purposes only, hold a static rate of 8% and does not take into account tax exempt items such as groceries.
 
 ## Live Demo
 
