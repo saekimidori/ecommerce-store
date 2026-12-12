@@ -8,6 +8,8 @@ Tax rates are for visual purposes only, hold a static rate of 8% and does not ta
 
 [See live demo](https://ecommerce-store-oaox.onrender.com)
 
+The first load after a quiet period can take up to a minute.
+
 ## Features
 
 - View products with prices and ratings
