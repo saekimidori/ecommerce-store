@@ -22,8 +22,6 @@ export function ProductPage({cart, onAddToCart}) {
     if (error) return <p>Something went wrong: {error}</p>
     if (!product) return <p>Product not found.</p>
 
-    
-
     function handleAdd(product) {
       onAddToCart(product)
       setJustAddedId(product.id)
@@ -52,15 +50,17 @@ export function ProductPage({cart, onAddToCart}) {
                     <p className="price">${product.price}</p>
                     <p><strong>Category:</strong> {product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
                     <p><strong>Rating:</strong> {product.rating}</p>
-                    <p>{product.availabilityStatus}</p>
+                    <p>{product.availabilityStatus}: {product.stock}</p>
                     <p>{product.shippingInformation}</p>
+                    <h3>Description</h3>
                     <p>{product.description}</p>
 
-                    <h3>Specifications</h3>
-                    <p><strong>Brand:</strong> {product.brand}</p>
+                    <h4>Specifications</h4>
+                    <p><strong>Brand:</strong> {product.brand ? product.brand : 'Not specified'}</p>
                     <p><strong>SKU:</strong> {product.sku}</p>
-                    <p><strong>Stock:</strong> {product.stock}</p>
+                    <p><strong>Barcode:</strong> {product.meta.barcode}</p>
                     <p><strong>Warranty:</strong> {product.warrantyInformation}</p>
+                    <p><strong>Returns:</strong> {product.returnPolicy}</p>
 
                     <button className="add-to-cart" onClick={() => handleAdd(product)}>
                         {justAddedId === product.id ? 'Added to Cart!' 
