@@ -1,6 +1,7 @@
 # E-commerce Store
 
 An app that allows you to search for products and add items to the cart.
+
 Tax rates are for visual purposes only and do not take into account tax exempt items such as groceries.
 
 ## Live Demo
@@ -14,11 +15,12 @@ Coming soon.
 - Clear search and category filter using Clear button
 - View stock and shipment status with product's description in product modal
 - View full product details page from product modal, which includes additional information, such as:
-    - Brand
-    - SKU
     - Stock amount
+    - Brand (if available)
+    - SKU and Barcode
     - Warranty
-    - Customer reviews
+    - Return policy
+    - Customer reviews including date, stars and reviewer name
 - Add items to cart from main page, product modal and product pages
 - Add to Cart label changes when item is added to cart and if item is already in cart
 - Shopping cart page show product thumbnail, name, price, quantity and total price
