@@ -1,5 +1,5 @@
 body {
-    margin: 50px;
+    margin: 3.5%;
     font-family: bpmf huninn, sans-serif;
     font-size: 14px;
     line-height: 1.5;
@@ -13,11 +13,12 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    gap: 1rem;
 }
 
 h1 {
     font-weight: bold;
-    font-size: 2.3em;
+    font-size: 2.3rem;
 }
 
 #full-product-details h2 {
@@ -26,12 +27,12 @@ h1 {
 }
 
 h3 {
-    font-size: 1.5em;
+    font-size: 1.5rem;
 }
 
 h4 {
     font-weight: bold;
-    font-size: 1.3em;
+    font-size: 1.3rem;
 }
 
 #cart-summary h4 {
@@ -41,7 +42,7 @@ h4 {
 /* Prices */
 
 .price {
-    font-size: 1.3em;
+    font-size: 1.3rem;
 }
 
 #product-details .price {
@@ -59,6 +60,7 @@ h4 {
 #controls {
     display: flex;
     justify-content: center;
+    gap: .5rem;
 }
 
 #controls select, button {
@@ -67,14 +69,13 @@ h4 {
 
 #controls input {
     padding: 10px;
-    margin: 10px 0;
     border: 1px solid #0095c3;
     border-radius: 10px;
 }
 
 select {
     padding: 10px;
-    margin: 10px 10px;
+    /* margin: 10px 10px; */
     box-sizing: border-box;
     font-family: bpmf huninn, sans-serif;
     background-color: #0095c3;
@@ -105,6 +106,10 @@ select {
         transform: translateX(2px) translateY(2px);
     }
 
+    #controls button {
+        margin: 0;
+    }
+
     .align-right {
         display: flex;
         justify-content: flex-end;
@@ -121,9 +126,10 @@ select {
 
     .cart-link {
         color: black;
-        font-size: 1.3em;
+        font-size: 1.1rem;
         cursor: pointer;
         text-decoration: none;
+        width: 65px;
     }
 
     .cart-link:hover {
@@ -375,4 +381,34 @@ tfoot {
     color: #c10a0a;
     font-size: .8rem;
     margin: 0 0;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    #product-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #controls {
+        flex-direction: column;
+    }
+
+    #full-product-info {
+        flex-direction: column;
+    }
+
+    #product-info {
+        width: 100%;
+    }
+
+    #cart-items img {
+        width: 100px;
+    }
+
+    #checkout {
+        flex-direction: column-reverse;
+    }
 }
