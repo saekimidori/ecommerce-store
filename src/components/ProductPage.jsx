@@ -38,7 +38,7 @@ export function ProductPage({cart, onAddToCart}) {
                 <Link to="/" className="link-btn">Back to Products</Link>
             </div>
             <div id="full-product-info">
-                <div id="product-image">
+                <div id="product-images">
                     <ul>
                         {product.images.map(image => 
                             (<li key={image}>
