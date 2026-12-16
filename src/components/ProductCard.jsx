@@ -1,22 +1,10 @@
-import { useState, useRef } from "react"
+import { AddToCartButton } from "./AddToCartButton"
 
 export function ProductCard({
   products, 
-  onViewDetails, 
-  cart, 
+  onViewDetails,
+  cart,
   onAddToCart}) {
-    const [justAddedId, setJustAddedId] = useState(null)
-    const timerRef = useRef(null)
-
-    function handleAdd(product) {
-      onAddToCart(product)
-      setJustAddedId(product.id)
-      clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => {
-        setJustAddedId(null)
-      }, 1500)
-    }
-
     return (
       products.map(product => (
         <article key={product.id}>
@@ -26,14 +14,13 @@ export function ProductCard({
           <p className="price">${product.price}</p>
           <div className="card-actions">
             <button 
-              className="view-details"
-              onClick={() => onViewDetails(product)}>View Details</button>
-            <button className="add-to-cart" onClick={() => handleAdd(product)}>
-                {justAddedId === product.id ? 'Added to Cart!' 
-                  : cart.some(item => item.id === product.id) 
-                  ? 'In Cart' 
-                  : 'Add to Cart'}
+              onClick={() => onViewDetails(product)}>
+                View Details
             </button>
+            <AddToCartButton 
+              product={product}
+              cart={cart}
+              onAddToCart={onAddToCart}/>
           </div>
         </article>
       ))

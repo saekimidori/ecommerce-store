@@ -1,15 +1,13 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import { getProduct } from '../api'
 import { useParams, Link } from 'react-router-dom'
+import { AddToCartButton } from './AddToCartButton'
 
 export function ProductPage({cart, onAddToCart}) {
     const { id } = useParams()
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
-
-    const [justAddedId, setJustAddedId] = useState(null)
-    const timerRef = useRef(null)
 
     useEffect(() => {
         getProduct(id)
@@ -21,15 +19,6 @@ export function ProductPage({cart, onAddToCart}) {
     if (loading) return <p>Loading...</p>
     if (error) return <p>Something went wrong: {error}</p>
     if (!product) return <p>Product not found.</p>
-
-    function handleAdd(product) {
-      onAddToCart(product)
-      setJustAddedId(product.id)
-      clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => {
-        setJustAddedId(null)
-      }, 1500)
-    }
 
     return (
         <>
@@ -62,12 +51,11 @@ export function ProductPage({cart, onAddToCart}) {
                     <p><strong>Warranty:</strong> {product.warrantyInformation}</p>
                     <p><strong>Returns:</strong> {product.returnPolicy}</p>
 
-                    <button className="add-to-cart" onClick={() => handleAdd(product)}>
-                        {justAddedId === product.id ? 'Added to Cart!' 
-                            : cart.some(item => item.id === product.id) 
-                            ? 'In Cart' 
-                            : 'Add to Cart'}
-                    </button>
+                    <AddToCartButton 
+                        product={product}
+                        cart={cart}
+                        onAddToCart={onAddToCart}
+                    />
                 </div>
             </div>
             <h4>Customer Reviews</h4>
