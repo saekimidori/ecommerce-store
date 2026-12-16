@@ -43,4 +43,3 @@ The first load after a quiet period can take up to a minute.
 
 ## Future Improvements
 - Clean up Add to Cart button to remove duplications
-- Responsive mobile design
