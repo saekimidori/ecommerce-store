@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { calculateSubtotal } from '../utils'
+import { QuantityControls } from './QuantityControls'
 
-export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
+export function CartPage({ cart, onUpdateQuantity, onRemoveFromCart }) {
+    console.log(cart)
     const subtotal = calculateSubtotal(cart)
 
     if (cart.length === 0) {
@@ -32,11 +34,10 @@ export function CartPage({ cart, onRemoveFromCart, onUpdateQuantity }) {
                             <td>{item.title}</td>
                             <td>${item.price}</td>
                             <td>
-                                <div className="quantity-controls">
-                                    <button onClick={() => onUpdateQuantity(item.id, item.quantity - 1)}>-</button> 
-                                    {item.quantity} 
-                                    <button onClick={() => onUpdateQuantity(item.id, item.quantity + 1)}>+</button>
-                                </div>
+                                <QuantityControls 
+                                    quantity={item.quantity}
+                                    onChange={newQty => onUpdateQuantity(item.id, newQty)}
+                                />
                                 <button onClick={() => onRemoveFromCart(item.id)} className="remove-btn">Remove</button>
                             </td>
                         </tr>

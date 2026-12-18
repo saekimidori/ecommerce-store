@@ -6,7 +6,8 @@ export function ProductModal({
     product, 
     cart,
     onClose, 
-    onAddToCart}) {
+    onAddToCart,
+    onUpdateQuantity}) {
     const dialogRef = useRef(null)
     const navigate = useNavigate()
 
@@ -46,6 +47,7 @@ export function ProductModal({
                         product={product}
                         cart={cart}
                         onAddToCart={onAddToCart}
+                        onUpdateQuantity={onUpdateQuantity}
                     />
                 </div>
             </div>

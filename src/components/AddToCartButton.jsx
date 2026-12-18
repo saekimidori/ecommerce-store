@@ -1,29 +1,39 @@
 import { useState, useRef, useEffect } from 'react'
+import { QuantityControls } from './QuantityControls'
 
 export function AddToCartButton ({
     product,
     cart,
-    onAddToCart}) {
-    const [justAdded, setJustAdded] = useState(false)
+    onAddToCart,
+    onUpdateQuantity}) {
+    // const [justAdded, setJustAdded] = useState(false)
     const timerRef = useRef(null)
 
     useEffect(() => () => clearTimeout(timerRef.current), [])
 
-    function handleAdd(product) {
-      onAddToCart(product)
-      setJustAdded(true)
-      clearTimeout(timerRef.current)
-      timerRef.current = setTimeout(() => {
-        setJustAdded(false)
-      }, 1500)
+    // function handleAdd() {
+    //   onAddToCart(product)
+    //   // setJustAdded(true)
+    //   // clearTimeout(timerRef.current)
+    //   // timerRef.current = setTimeout(() => {
+    //   //   setJustAdded(false)
+    //   // }, 1500)
+    // }
+
+    const cartItem = cart.find(item => item.id === product.id)
+
+    if (cartItem) {
+      return (
+        <QuantityControls 
+          quantity={cartItem.quantity}
+          onChange={newQty => onUpdateQuantity(product.id, newQty)}
+        />
+      )
     }
 
-    const inCart = cart.some(item => item.id === product.id)
-    const label = justAdded ? 'Added to Cart!' : inCart ? 'In Cart' : 'Add to Cart'
-
     return (
-        <button onClick={handleAdd}>
-            {label}
+        <button onClick={() => onAddToCart(product)}>
+            Add to Cart
         </button>
     )
 }

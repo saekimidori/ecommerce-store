@@ -127,6 +127,11 @@ select {
         margin: 0;
     }
 
+    .btn-link {
+        color: white;
+        text-decoration: none
+    }
+
     .cart-link {
         color: black;
         font-size: 1.1rem;

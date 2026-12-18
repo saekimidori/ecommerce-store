@@ -139,6 +139,7 @@ export default function App() {
                     onViewDetails={setSelectedProduct} 
                     cart={cart}
                     onAddToCart={addToCart}
+                    onUpdateQuantity={updateQuantity}
                   />
                 }
               </div>
@@ -149,6 +150,7 @@ export default function App() {
                   cart={cart}
                   onClose={() => setSelectedProduct(null)}
                   onAddToCart={addToCart}
+                  onUpdateQuantity={updateQuantity}
                 />
               )}
             </>
@@ -163,6 +165,8 @@ export default function App() {
                   <ProductPage 
                     cart={cart}
                     onAddToCart={addToCart}
+                    onUpdateQuantity={updateQuantity}
+                    onRemoveFromCart={removeFromCart}
                   />
               </div>
             </>
