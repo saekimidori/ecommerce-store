@@ -262,6 +262,10 @@ img {
     margin: 10px 0;
 }
 
+#product-info .quantity-controls {
+    justify-content: left;
+}
+
 .review {
     border: 1px solid #0095c3;
     border-radius: 10px;
