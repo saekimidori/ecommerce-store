@@ -42,4 +42,4 @@ The first load after a quiet period can take up to a minute.
 - **Backend:** Node.js
 
 ## Future Improvements
-- Navigate to the shopping cart when button label is 'In Cart'
+- Improve accessbility
