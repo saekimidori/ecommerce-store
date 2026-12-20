@@ -1,5 +1,4 @@
 import { AddToCartButton } from "./AddToCartButton"
-import { QuantityControls } from "./QuantityControls"
 
 export function ProductCard({
   products, 
@@ -19,18 +18,12 @@ export function ProductCard({
               onClick={() => onViewDetails(product)}>
                 View Details
             </button>
-            {/* {cart.includes(product.id) ? 
-            <QuantityControls
-              quantity={product.quantity}
-              onChange={newQty => onUpdateQuantity(product.id, newQty)}
-            /> : */}
             <AddToCartButton 
               product={product}
               cart={cart}
               onAddToCart={onAddToCart}
               onUpdateQuantity={onUpdateQuantity}
             />
-            {/* } */}
           </div>
         </article>
       ))
