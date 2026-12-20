@@ -3,7 +3,11 @@ import { getProduct } from '../api'
 import { useParams, Link } from 'react-router-dom'
 import { AddToCartButton } from './AddToCartButton'
 
-export function ProductPage({cart, onAddToCart}) {
+export function ProductPage({
+    cart, 
+    onAddToCart,
+    onUpdateQuantity
+}) {
     const { id } = useParams()
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
@@ -55,6 +59,7 @@ export function ProductPage({cart, onAddToCart}) {
                         product={product}
                         cart={cart}
                         onAddToCart={onAddToCart}
+                        onUpdateQuantity={onUpdateQuantity}
                     />
                 </div>
             </div>
