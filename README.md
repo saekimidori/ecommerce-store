@@ -42,4 +42,12 @@ The first load after a quiet period can take up to a minute.
 - **Backend:** Node.js
 
 ## Future Improvements
-- Improve accessbility
+- Reduce repetition on cart controls (add, update, remove)
+- Pagination or "load more" for products
+- Filters in the URL using search params
+- Dynamic page titles (e.g. Powder Canister | Store)
+- Toast notifications (e.g. Removed from cart) & Undo button
+- Wishlist/favorites
+- Login
+- Backend for products, carts and orders
+- Order history page

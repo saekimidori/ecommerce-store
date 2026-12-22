@@ -1,5 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
-import { Link } from 'react-router-dom'
+import { Routes, Route, Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
 import { getVisibleProducts } from './utils'
@@ -109,95 +108,99 @@ export default function App() {
     <>
       <header>
         <h1>Welcome to Our E-commerce Store</h1>
-          <Link to="/cart" className="cart-link">
-            <i className="fa-solid fa-cart-shopping"></i> ({cartCount})
-          </Link>
+          <nav>
+            <Link to="/cart" className="cart-link">
+              <i className="fa-solid fa-cart-shopping"></i> ({cartCount})
+            </Link>
+          </nav>
       </header>
 
-      <Routes>
-        <Route 
-          path="/" 
-          element={
-            <>
-              <Controls 
-                products={products}
-                search={search}
-                onSearchChange={setSearch}
-                category={category}
-                onCategoryChange={setCategory}
-                onClear={clearFilters}
-                sort={sort}
-                onSortChange={setSort}
-              />
-            
-            
-              <div id="product-container">
-                {visibleProducts.length === 0 ? 
-                  <p>No products match your search.</p> : 
-                  <ProductCard 
-                    products={visibleProducts} 
-                    onViewDetails={setSelectedProduct} 
+      <main>
+        <Routes>
+          <Route 
+            path="/" 
+            element={
+              <>
+                <Controls 
+                  products={products}
+                  search={search}
+                  onSearchChange={setSearch}
+                  category={category}
+                  onCategoryChange={setCategory}
+                  onClear={clearFilters}
+                  sort={sort}
+                  onSortChange={setSort}
+                />
+              
+              
+                <div id="product-container">
+                  {visibleProducts.length === 0 ? 
+                    <p>No products match your search.</p> : 
+                    <ProductCard 
+                      products={visibleProducts} 
+                      onViewDetails={setSelectedProduct} 
+                      cart={cart}
+                      onAddToCart={addToCart}
+                      onUpdateQuantity={updateQuantity}
+                    />
+                  }
+                </div>
+
+                {selectedProduct && (
+                  <ProductModal
+                    product={selectedProduct}
                     cart={cart}
+                    onClose={() => setSelectedProduct(null)}
                     onAddToCart={addToCart}
                     onUpdateQuantity={updateQuantity}
                   />
-                }
-              </div>
+                )}
+              </>
+          }
+          />
 
-              {selectedProduct && (
-                <ProductModal
-                  product={selectedProduct}
+          <Route
+            path="/product/:id"
+            element={
+              <>
+                <div id="full-product-details">
+                    <ProductPage 
+                      cart={cart}
+                      onAddToCart={addToCart}
+                      onUpdateQuantity={updateQuantity}
+                      onRemoveFromCart={removeFromCart}
+                    />
+                </div>
+              </>
+            }
+          />
+
+          <Route
+            path="/cart"
+            element={
+              <>
+                <CartPage 
                   cart={cart}
-                  onClose={() => setSelectedProduct(null)}
-                  onAddToCart={addToCart}
+                  onRemoveFromCart={removeFromCart}
                   onUpdateQuantity={updateQuantity}
                 />
-              )}
-            </>
-         }
-        />
+              </>
+            }
+          />
 
-        <Route
-          path="/product/:id"
-          element={
-            <>
-              <div id="full-product-details">
-                  <ProductPage 
-                    cart={cart}
-                    onAddToCart={addToCart}
-                    onUpdateQuantity={updateQuantity}
-                    onRemoveFromCart={removeFromCart}
-                  />
-              </div>
-            </>
-          }
-        />
-
-        <Route
-          path="/cart"
-          element={
-            <>
-              <CartPage 
-                cart={cart}
-                onRemoveFromCart={removeFromCart}
-                onUpdateQuantity={updateQuantity}
-              />
-            </>
-          }
-        />
-
-        <Route
-          path="/checkout"
-          element={
-            <>
-              <CheckoutPage 
-                cart={cart}
-                onClearCart={clearCart}
-              />
-            </>
-          }
-        />
-    </Routes>
+          <Route
+            path="/checkout"
+            element={
+              <>
+                <CheckoutPage 
+                  cart={cart}
+                  onClearCart={clearCart}
+                />
+              </>
+            }
+          />
+        </Routes>
+      </main>
     </>
   )
 }
