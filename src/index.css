@@ -2,6 +2,10 @@
   box-sizing: border-box;
 }
 
+:root {
+    --color-primary: #037cab;
+}
+
 body {
     margin: 3.5%;
     font-family: bpmf huninn, sans-serif;
@@ -85,7 +89,7 @@ h4 {
 
 #controls input {
     padding: 10px;
-    border: 1px solid #037cab;
+    border: 1px solid var(--color-primary);
     border-radius: 10px;
 }
 
@@ -93,7 +97,7 @@ select {
     padding: 10px;
     box-sizing: border-box;
     font-family: bpmf huninn, sans-serif;
-    background-color: #037cab;
+    background-color: var(--color-primary);
     border: none;
     border-radius: 10px;
     color: white;
@@ -104,7 +108,7 @@ select {
     /* Buttons and Links */
     button,
     .link-btn {
-        background-color: #037cab;
+        background-color: var(--color-primary);
         color: white;
         border: 0;
         padding: 10px 20px;
@@ -153,7 +157,7 @@ select {
     }
 
     .cart-link:hover {
-        color: #037cab;
+        color: var(--color-primary);
     }
 
     #checkout-form-wrapper button {
@@ -191,7 +195,7 @@ article button,
 }
 
 #product-container article:hover {
-    border: 1px solid #037cab;
+    border: 1px solid var(--color-primary);
 }
 
 #product-container article p {
@@ -279,7 +283,7 @@ img {
 }
 
 .review {
-    border: 1px solid #037cab;
+    border: 1px solid var(--color-primary);
     border-radius: 10px;
     padding: 10px;
     margin-bottom: 10px;
@@ -301,7 +305,7 @@ table {
 thead th {
     padding: 10px;
     margin: 0 20px;
-    background-color: #037cab;
+    background-color: var(--color-primary);
     color: white;
     font-size: 1.2em;
     font-weight: bold;
@@ -340,7 +344,7 @@ thead th:last-child {
 }
 
 .quantity-controls button:hover {
-    background-color: #037cab;
+    background-color: var(--color-primary);
     color: white;
 }
 
@@ -384,13 +388,13 @@ tfoot {
 }
 
 #checkout-form input {
-    border: 1px solid #037cab;
+    border: 1px solid var(--color-primary);
     border-radius: 10px;
     padding: 5px;
 }
 
 #cart-summary {
-    border: 1px solid #037cab;
+    border: 1px solid var(--color-primary);
     border-radius: 15px;
     padding: 20px;
     width: 100%;
