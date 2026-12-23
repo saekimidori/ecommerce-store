@@ -22,8 +22,8 @@ export function Controls({
                         onChange={(event) => onSearchChange(event.target.value)} 
                     />
                 
-                    <label htmlFor="category-filter">
-                        <select aria-label="Filter by category"
+                    <label htmlFor="category-filter" className="hidden">Filter by Category</label>
+                        <select 
                             id="category-filter"
                             value={category}
                             onChange={(event) => onCategoryChange(event.target.value)}
@@ -35,14 +35,13 @@ export function Controls({
                                 </option>
                             ))}
                         </select>
-                    </label>
                     
                     <button type="button" aria-label="Clear search"
                         id="clear-search" 
                         onClick={onClear}>Clear</button>
 
-                    <label htmlFor="sort-filter">
-                        <select aria-label="Sort products"
+                    <label htmlFor="sort-filter" className="hidden">Sort</label>
+                        <select 
                             id="sort-filter"
                             value={sort}
                             onChange={(event) => onSortChange(event.target.value)}
@@ -54,7 +53,6 @@ export function Controls({
                             <option value="rating-high-low">Rating: High to Low</option>
                             <option value="rating-low-high">Rating: Low to High</option>
                         </select>
-                    </label>
                 </div>
             </nav>
         </>
