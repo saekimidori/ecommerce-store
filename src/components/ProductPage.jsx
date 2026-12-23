@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getProduct } from '../api'
 import { useParams, Link } from 'react-router-dom'
+import { formatCategory } from '../utils'
 import { AddToCartButton } from './AddToCartButton'
 
 export function ProductPage({
@@ -41,7 +42,7 @@ export function ProductPage({
                 </div>
                 <div id="product-info">
                     <p className="price">${product.price}</p>
-                    <p><strong>Category:</strong> {product.category.charAt(0).toUpperCase() + product.category.slice(1)}</p>
+                    <p><strong>Category:</strong> {formatCategory(product.category)}</p>
                     <p><strong>Rating:</strong> {product.rating}</p>
                     <p>{product.availabilityStatus}: {product.stock}</p>
                     <p>{product.shippingInformation}</p>

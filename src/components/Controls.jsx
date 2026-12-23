@@ -1,3 +1,5 @@
+import { formatCategory } from "../utils"
+
 export function Controls({
     products, 
     search, 
@@ -31,7 +33,7 @@ export function Controls({
                             <option value="all">All Categories</option>
                             {categories.map(category => (
                                 <option value={category} key={category}>
-                                    {category.charAt(0).toUpperCase() + category.slice(1)}
+                                    {formatCategory(category)}
                                 </option>
                             ))}
                         </select>

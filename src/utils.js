@@ -1,3 +1,18 @@
+const WORD_FIXES = {
+  mens: "men's",
+  womens: "women's"
+}
+
+export function formatCategory(slug) {
+  return slug
+    .split('-')
+    .map(word => {
+      const fixed = WORD_FIXES[word] ?? word
+      return fixed.charAt(0).toUpperCase() + fixed.slice(1)
+    })
+    .join(' ')
+}
+
 const comparators = {
   name: (a, b) => a.title.localeCompare(b.title),
   "price-low-high": (a, b) => a.price - b.price,
