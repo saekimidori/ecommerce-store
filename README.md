@@ -44,7 +44,6 @@ The first load after a quiet period can take up to a minute.
 ## Future Improvements
 - Reduce repetition on cart controls (add, update, remove)
 - Filters in the URL using search params
-- Dynamic page titles (e.g. Powder Canister | Store)
 - Toast notifications (e.g. Removed from cart) & Undo button
 - Wishlist/favorites
 - Login

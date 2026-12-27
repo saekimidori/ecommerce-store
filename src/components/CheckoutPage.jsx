@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { calculateSubtotal, calculateTax, calculateShipping } from '../utils'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 const fields = [
     { name: 'name', label: 'Full name', type: 'text', autoComplete: 'name' },
@@ -13,6 +14,8 @@ const fields = [
 const emptyForm = { name: '', email: '', address: '', city: '', zip: '' }
 
 export function CheckoutPage({ cart, onClearCart }) {
+    useDocumentTitle('Checkout | Store')
+    
     const [form, setForm] = useState(emptyForm)
     const [errors, setErrors] = useState({})
     const [order, setOrder] = useState(null)

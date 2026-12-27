@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getProduct } from '../api'
 import { useParams, Link } from 'react-router-dom'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { formatCategory } from '../utils'
 import { AddToCartButton } from './AddToCartButton'
 
@@ -13,6 +14,8 @@ export function ProductPage({
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
+
+    useDocumentTitle(product ? `${product.title} | Store` : 'Loading... | Store')
 
     useEffect(() => {
         getProduct(id)

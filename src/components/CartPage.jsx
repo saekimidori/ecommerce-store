@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { calculateSubtotal } from '../utils'
 import { QuantityControls } from './QuantityControls'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export function CartPage({ cart, onUpdateQuantity, onRemoveFromCart }) {
-    console.log(cart)
+    useDocumentTitle('Shopping Cart | Store')
+    
     const subtotal = calculateSubtotal(cart)
 
     if (cart.length === 0) {
