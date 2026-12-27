@@ -288,6 +288,7 @@ img {
 
 #product-info .quantity-controls {
     justify-content: left;
+    margin-top: 25px;
 }
 
 .review {
@@ -339,6 +340,7 @@ thead th:last-child {
     display: flex;
     justify-content: center;
     align-items: center;
+    margin-top: 10px;
 }
 
 .quantity-controls button {
