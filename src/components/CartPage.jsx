@@ -30,7 +30,11 @@ export function CartPage({ cart, onUpdateQuantity, onRemoveFromCart }) {
                 <tbody>
                     {cart.map(item => (
                         <tr key={item.id} className="cart-item">
-                            <td><img src={item.thumbnail} alt={item.title} /></td>
+                            <td>
+                                <Link to={`/product/${item.id}`}>
+                                    <img src={item.thumbnail} alt={item.title} />
+                                </Link>
+                            </td>
                             <td>{item.title}</td>
                             <td>${item.price}</td>
                             <td>
