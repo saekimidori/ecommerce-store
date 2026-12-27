@@ -14,6 +14,9 @@ export default function App() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
+  const productsToShow = 12
+  const [visibleCount, setVisibleCount] = useState(productsToShow)
+
   function usePersistentState(key, initialValue) {
     const [value, setValue] = useState(() => {
       try {
@@ -38,6 +41,21 @@ export default function App() {
   const [search, setSearch] = usePersistentState("search", "")
   const [category, setCategory] = usePersistentState("category", "all")
   const [sort, setSort] = usePersistentState("sort", "default")
+
+  function handleSearchChange(value) {
+    setSearch(value)
+    setVisibleCount(productsToShow)
+  }
+
+  function handleCategoryChange(value) {
+    setCategory(value)
+    setVisibleCount(productsToShow)
+  }
+
+  function handleSortChange(value) {
+    setSort(value)
+    setVisibleCount(productsToShow)
+  }
 
   const [selectedProduct, setSelectedProduct] = useState(null)
 
@@ -64,10 +82,13 @@ export default function App() {
   if (error) return <p>Something went wrong: {error}</p>
 
   const visibleProducts = getVisibleProducts(products, {search, category, sort})
+  const shownProducts = visibleProducts.slice(0, visibleCount)
+  const hasMore = visibleCount < visibleProducts.length
 
   function clearFilters() {
     setSearch("")
     setCategory("all")
+    setVisibleCount(productsToShow)
   }
 
   function addToCart(product) {
@@ -124,26 +145,34 @@ export default function App() {
                 <Controls 
                   products={products}
                   search={search}
-                  onSearchChange={setSearch}
+                  onSearchChange={handleSearchChange}
                   category={category}
-                  onCategoryChange={setCategory}
+                  onCategoryChange={handleCategoryChange}
                   onClear={clearFilters}
                   sort={sort}
-                  onSortChange={setSort}
+                  onSortChange={handleSortChange}
                 />
               
               
                 <div id="product-container">
                   {visibleProducts.length === 0 ? 
                     <p>No products match your search.</p> : 
-                    <ProductCard 
-                      products={visibleProducts} 
-                      onViewDetails={setSelectedProduct} 
-                      cart={cart}
-                      onAddToCart={addToCart}
-                      onUpdateQuantity={updateQuantity}
-                    />
+                      <ProductCard 
+                        products={shownProducts} 
+                        onViewDetails={setSelectedProduct} 
+                        cart={cart}
+                        onAddToCart={addToCart}
+                        onUpdateQuantity={updateQuantity}
+                      />
                   }
+                </div>
+                <div className="load-more">
+                  <p role="status">Showing {shownProducts.length} of {visibleProducts.length} products</p>
+                  {hasMore && (
+                    <button onClick={() => setVisibleCount(count => count + productsToShow)}>
+                      Load More
+                    </button>
+                  )}
                 </div>
 
                 {selectedProduct && (
