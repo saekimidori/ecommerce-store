@@ -1,10 +1,7 @@
 import { Routes, Route, Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getProducts } from './api'
-import { getVisibleProducts } from './utils'
-import { Controls } from './components/Controls'
-import { ProductCard } from './components/ProductCard'
-import { ProductModal } from './components/ProductModal'
+import { HomePage } from './components/HomePage'
 import { ProductPage } from './components/ProductPage'
 import { CartPage } from './components/CartPage'
 import { CheckoutPage } from './components/CheckoutPage'
@@ -13,51 +10,6 @@ export default function App() {
   const [products, setProducts] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-
-  const productsToShow = 12
-  const [visibleCount, setVisibleCount] = useState(productsToShow)
-
-  function usePersistentState(key, initialValue) {
-    const [value, setValue] = useState(() => {
-      try {
-        const saved = localStorage.getItem(key)
-        return saved !== null ? JSON.parse(saved) : initialValue
-      } catch {
-        return initialValue
-      }
-  })
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value))
-    } catch {
-      // Ignore write errors
-    }
-  }, [key, value])
-
-  return [value, setValue]
-  }
-
-  const [search, setSearch] = usePersistentState("search", "")
-  const [category, setCategory] = usePersistentState("category", "all")
-  const [sort, setSort] = usePersistentState("sort", "default")
-
-  function handleSearchChange(value) {
-    setSearch(value)
-    setVisibleCount(productsToShow)
-  }
-
-  function handleCategoryChange(value) {
-    setCategory(value)
-    setVisibleCount(productsToShow)
-  }
-
-  function handleSortChange(value) {
-    setSort(value)
-    setVisibleCount(productsToShow)
-  }
-
-  const [selectedProduct, setSelectedProduct] = useState(null)
 
   useEffect(() => {
     getProducts()
@@ -81,16 +33,6 @@ export default function App() {
   if (loading) return <p>Loading...</p>
   if (error) return <p>Something went wrong: {error}</p>
 
-  const visibleProducts = getVisibleProducts(products, {search, category, sort})
-  const shownProducts = visibleProducts.slice(0, visibleCount)
-  const hasMore = visibleCount < visibleProducts.length
-
-  function clearFilters() {
-    setSearch("")
-    setCategory("all")
-    setVisibleCount(productsToShow)
-  }
-
   function addToCart(product) {
     setCart(prevCart => {
       const existing = prevCart.find(item => item.id === product.id)
@@ -108,15 +50,15 @@ export default function App() {
     })
   }
 
-  function removeFromCart(id) {
-    setCart(prevCart => prevCart.filter(item => item.id !== id)) 
-  }
-
   function updateQuantity(id, quantity) {
     if (quantity < 1) return removeFromCart(id)
     setCart(prevCart => 
       prevCart.map(item => item.id === id ? {...item, quantity} : item)
     )
+  }
+
+  function removeFromCart(id) {
+    setCart(prevCart => prevCart.filter(item => item.id !== id)) 
   }
 
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
@@ -141,51 +83,14 @@ export default function App() {
           <Route 
             path="/" 
             element={
-              <>
-                <Controls 
-                  products={products}
-                  search={search}
-                  onSearchChange={handleSearchChange}
-                  category={category}
-                  onCategoryChange={handleCategoryChange}
-                  onClear={clearFilters}
-                  sort={sort}
-                  onSortChange={handleSortChange}
-                />
-              
-              
-                <div id="product-container">
-                  {visibleProducts.length === 0 ? 
-                    <p>No products match your search.</p> : 
-                      <ProductCard 
-                        products={shownProducts} 
-                        onViewDetails={setSelectedProduct} 
-                        cart={cart}
-                        onAddToCart={addToCart}
-                        onUpdateQuantity={updateQuantity}
-                      />
-                  }
-                </div>
-                <div className="load-more">
-                  <p role="status">Showing {shownProducts.length} of {visibleProducts.length} products</p>
-                  {hasMore && (
-                    <button onClick={() => setVisibleCount(count => count + productsToShow)}>
-                      Load More
-                    </button>
-                  )}
-                </div>
-
-                {selectedProduct && (
-                  <ProductModal
-                    product={selectedProduct}
-                    cart={cart}
-                    onClose={() => setSelectedProduct(null)}
-                    onAddToCart={addToCart}
-                    onUpdateQuantity={updateQuantity}
-                  />
-                )}
-              </>
-          }
+              <HomePage 
+                products={products}
+                cart={cart}
+                onAddToCart={addToCart}
+                onUpdateQuantity={updateQuantity}
+                onRemoveFromCart={removeFromCart}
+              />
+            }
           />
 
           <Route
