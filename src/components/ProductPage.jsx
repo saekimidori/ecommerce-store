@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getProduct } from '../api'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useNavigate, useLocation } from 'react-router-dom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { formatCategory } from '../utils'
 import { AddToCartButton } from './AddToCartButton'
@@ -11,6 +11,9 @@ export function ProductPage({
     onUpdateQuantity
 }) {
     const { id } = useParams()
+    const navigate = useNavigate()
+    const location = useLocation()
+
     const [product, setProduct] = useState(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
@@ -28,11 +31,16 @@ export function ProductPage({
     if (error) return <p>Something went wrong: {error}</p>
     if (!product) return <p>Product not found.</p>
 
+    function handleBack() {
+        const from = location.state?.from ?? ''
+        navigate({ pathname: '/', search: from })
+    }
+
     return (
         <>
             <h2>{product.title}</h2>
             <div className="align-right">
-                <Link to="/" className="link-btn">Back to Products</Link>
+                <button className="link-btn" onClick={handleBack}>Back to Products</button>
             </div>
             <div id="full-product-info">
                 <div id="product-images">

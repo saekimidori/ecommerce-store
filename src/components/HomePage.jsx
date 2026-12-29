@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { usePersistentState } from '../hooks/usePersistentState'
+import { useSearchParams } from 'react-router-dom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { getVisibleProducts } from '../utils'
 import { Controls } from './Controls'
@@ -16,33 +16,44 @@ export function HomePage({
 }) {
     useDocumentTitle('Store | Home')
 
-    const [visibleCount, setVisibleCount] = usePersistentState("visibleCount", productsToShow)
+    const [searchParams, setSearchParams] = useSearchParams()
 
-    const [search, setSearch] = usePersistentState("search", "")
-    const [category, setCategory] = usePersistentState("category", "all")
-    const [sort, setSort] = usePersistentState("sort", "default")
+    const search = searchParams.get('search') ?? ''
+    const category = searchParams.get('category') ?? 'all'
+    const sort = searchParams.get('sort') ?? ''
+    const visibleCount = Number(searchParams.get('show')) || productsToShow
+
+    function updateParams(updates) {
+        setSearchParams(prev => {
+            const next = new URLSearchParams(prev)
+            Object.entries(updates).forEach(([key, value]) => {
+                if (value === '' || value == null || value === 'all') next.delete(key)
+                else next.set(key, value)
+            })
+            return next
+        }, { replace: true })
+    }
 
     const [selectedProduct, setSelectedProduct] = useState(null)
 
     function handleSearchChange(value) {
-        setSearch(value)
-        setVisibleCount(productsToShow)
-        }
+        updateParams({ search: value, show: null })
+    }
 
     function handleCategoryChange(value) {
-        setCategory(value)
-        setVisibleCount(productsToShow)
-        }
+        updateParams({ category: value, show: null })
+    }
 
     function handleSortChange(value) {
-        setSort(value)
-        setVisibleCount(productsToShow)
-        }
+        updateParams({ sort: value, show: null })
+    }
+
+    function handleLoadMore() {
+        updateParams({ show: visibleCount + productsToShow })
+    }
 
     function clearFilters() {
-        setSearch("")
-        setCategory("all")
-        setVisibleCount(productsToShow)
+        setSearchParams({}, { replace: true })
     }
 
     const visibleProducts = getVisibleProducts(products, {search, category, sort})
@@ -76,7 +87,7 @@ export function HomePage({
             <div className="load-more">
             <p role="status">Showing {shownProducts.length} of {visibleProducts.length} products</p>
             {hasMore && (
-                <button onClick={() => setVisibleCount(count => count + productsToShow)}>
+                <button onClick={() => handleLoadMore(count => count + productsToShow)}>
                 Load More
                 </button>
             )}

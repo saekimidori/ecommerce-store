@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useLocation } from 'react-router-dom'
 import { AddToCartButton } from "./AddToCartButton"
 
 export function ProductModal({
@@ -9,7 +9,9 @@ export function ProductModal({
     onAddToCart,
     onUpdateQuantity}) {
     const dialogRef = useRef(null)
+
     const navigate = useNavigate()
+    const location = useLocation()
 
     useEffect(() => {
         const dialog = dialogRef.current
@@ -18,7 +20,7 @@ export function ProductModal({
 
     function showProductPage() {
         dialogRef.current.close()
-        navigate(`/product/${product.id}`)
+        navigate(`/product/${product.id}`, { state: { from: location.search } })
     }
 
     return (
