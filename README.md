@@ -16,6 +16,7 @@ The first load after a quiet period can take up to a minute.
 - Search, filter by category and sort by name, price and ratings
 - Clear search and category filter using Clear button
 - View stock and shipment status with product's description in product modal
+- Load more button with product load status on pages that have more than 12 products
 - View full product details page from product modal, which includes additional information, such as:
     - Stock amount
     - Brand (if available)
@@ -35,6 +36,8 @@ The first load after a quiet period can take up to a minute.
     - See subtotal, tax, shipping, and order total
     - Shipping shows Free with orders over $50, otherwise a flat rate
 - Placing order shows the total order amount and that an e-mail confirmation will be sent. No order submission or e-mail will actually be sent
+- Dynamic page titles
+- Filters stay in URL
 
 
 ## Tech Stack
@@ -43,7 +46,6 @@ The first load after a quiet period can take up to a minute.
 
 ## Future Improvements
 - Reduce repetition on cart controls (add, update, remove)
-- Filters in the URL using search params
 - Toast notifications (e.g. Removed from cart) & Undo button
 - Wishlist/favorites
 - Login
