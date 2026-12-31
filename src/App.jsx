@@ -61,6 +61,15 @@ export default function App() {
     setCart(prevCart => prevCart.filter(item => item.id !== id)) 
   }
 
+  function restoreToCart(item, index) {
+    setCart(prev => {
+      if (prev.some(i => i.id === item.id)) return prev
+      const next = [...prev]
+      next.splice(Math.min(index, next.length), 0, item)
+      return next
+    })
+  }
+
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0)
 
   function clearCart() {
@@ -117,6 +126,7 @@ export default function App() {
                   cart={cart}
                   onRemoveFromCart={removeFromCart}
                   onUpdateQuantity={updateQuantity}
+                  onRestore={restoreToCart}
                 />
               </>
             }
