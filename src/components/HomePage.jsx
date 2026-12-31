@@ -1,7 +1,7 @@
-import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { getVisibleProducts } from '../utils'
+import { saveShopQuery, getVisibleProducts } from '../utils'
 import { Controls } from './Controls'
 import { ProductCard } from './ProductCard'
 import { ProductModal } from './ProductModal'
@@ -33,6 +33,12 @@ export function HomePage({
             return next
         }, { replace: true })
     }
+
+    const location = useLocation()
+
+    useEffect(() => {
+        saveShopQuery(location.search)
+    }, [location.search])
 
     const [selectedProduct, setSelectedProduct] = useState(null)
 

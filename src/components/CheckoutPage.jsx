@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { calculateSubtotal, calculateTax, calculateShipping } from '../utils'
+import { getShopQuery, calculateSubtotal, calculateTax, calculateShipping } from '../utils'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 const fields = [
@@ -108,7 +108,7 @@ export function CheckoutPage({ cart, onClearCart }) {
                     <p>Tax: ${tax.toFixed(2)}</p>
                     <p>Shipping: {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}</p>
                     <p><strong>Total:</strong> ${total.toFixed(2)}</p>
-                    <Link to="/" className="link-btn">Continue Shopping</Link>
+                    <Link to={{ pathname: '/', search: getShopQuery() }} className="link-btn">Continue Shopping</Link>
                 </div>
             </div>
         </>

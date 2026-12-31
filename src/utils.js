@@ -1,3 +1,21 @@
+const SHOP_QUERY_KEY = 'shopQuery'
+
+export function saveShopQuery(search) {
+  try {
+    sessionStorage.setItem(SHOP_QUERY_KEY, search)
+  } catch {
+    // storage blocked; ignore
+  }
+}
+
+export function getShopQuery() {
+  try {
+    return sessionStorage.getItem(SHOP_QUERY_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+
 const WORD_FIXES = {
   mens: "men's",
   womens: "women's"

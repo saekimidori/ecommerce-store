@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { calculateSubtotal } from '../utils'
+import { getShopQuery, calculateSubtotal } from '../utils'
 import { QuantityControls } from './QuantityControls'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
@@ -12,7 +12,7 @@ export function CartPage({ cart, onUpdateQuantity, onRemoveFromCart }) {
         return (
             <>
                 <p>Your cart is empty.</p>
-                <Link to="/" className="link-btn">Continue Shopping</Link>
+                <Link to={{ pathname: '/', search: getShopQuery() }} className="link-btn">Continue Shopping</Link>
             </>
         )
     }
@@ -60,7 +60,7 @@ export function CartPage({ cart, onUpdateQuantity, onRemoveFromCart }) {
                 <Link to="/checkout" className="link-btn">Checkout</Link>
             </div>
             <div className="align-center">
-                <Link to="/" className="link-btn">Continue Shopping</Link>
+                <Link to={{ pathname: '/', search: getShopQuery() }} className="link-btn">Continue Shopping</Link>
             </div>
         </>
     )
