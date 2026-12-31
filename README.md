@@ -38,6 +38,7 @@ The first load after a quiet period can take up to a minute.
 - Placing order shows the total order amount and that an e-mail confirmation will be sent. No order submission or e-mail will actually be sent
 - Dynamic page titles
 - Filters stay in URL
+- Back to Products and Continue Shopping buttons on product, cart and checkout pages return to products with search and filter queries intact
 
 
 ## Tech Stack
